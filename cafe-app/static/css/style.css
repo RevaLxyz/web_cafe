@@ -1,17 +1,35 @@
 :root {
-  --cafe-brown: #3d2b1f;
-  --cafe-brown-dark: #241811;
-  --cafe-cream: #fbf3e7;
-  --cafe-gold: #c9a14a;
-  --cafe-gold-dark: #a9803a;
-  --cafe-orange: #d9531e;
-  --cafe-olive: #a89548;
+  --cafe-green: #4a3222;       /* espresso roast utama */
+  --cafe-green-dark: #2f1f14;  /* espresso gelap (navbar, footer) */
+  --cafe-green-light: #704e36; /* aksen kopi lebih terang (badge) */
+  --cafe-about-bg: #2f1f14;    /* background section tentang */
+  --cafe-cream: #faf5ee;       /* background halaman terang */
+  --cafe-cream-soft: #f0e7da;  /* card / highlight lembut */
+  --cafe-tan: #d4a373;         /* tombol pill, aksen caramel */
+  --cafe-tan-dark: #bc8a58;
+  --cafe-text: #2b2019;
+  --cafe-text-soft: #635144;
+
+  /* Alias variabel lama agar tetap kompatibel dengan semua template */
+  --cafe-brown: var(--cafe-green);
+  --cafe-brown-dark: var(--cafe-green-dark);
+  --cafe-gold: var(--cafe-tan);
+  --cafe-gold-dark: var(--cafe-tan-dark);
+  --cafe-orange: #c96f3b;
+  --cafe-olive: var(--cafe-green-light);
+
+  --cafe-hero-text: #faf4ec;
+  --cafe-hero-muted: #dfd0c1;
+  --cafe-shadow: rgba(47, 31, 20, 0.12);
+  --cafe-shadow-hover: rgba(47, 31, 20, 0.2);
+  --cafe-shadow-soft: rgba(47, 31, 20, 0.08);
+  --cafe-focus-ring: rgba(212, 163, 115, 0.3);
 }
 
 body {
   background-color: var(--cafe-cream);
   font-family: 'Poppins', 'Segoe UI', sans-serif;
-  color: #2c2118;
+  color: var(--cafe-text);
 }
 
 h1, h2, h3, h4, h5, .navbar-brand {
@@ -19,21 +37,22 @@ h1, h2, h3, h4, h5, .navbar-brand {
 }
 
 .navbar {
-  background-color: var(--cafe-brown-dark) !important;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
-}
-
-.navbar-brand img {
-  border-radius: 50%;
+  background-color: var(--cafe-green-dark) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
 
 .nav-link {
   font-weight: 500;
+  color: var(--cafe-cream-soft) !important;
+}
+
+.nav-link:hover {
+  color: var(--cafe-tan) !important;
 }
 
 .hero-section {
-  background: radial-gradient(circle at top right, var(--cafe-olive) 0%, var(--cafe-brown) 45%, var(--cafe-brown-dark) 100%);
-  color: var(--cafe-cream);
+  background: radial-gradient(circle at top right, var(--cafe-green-light) 0%, var(--cafe-green) 48%, var(--cafe-green-dark) 100%);
+  color: var(--cafe-hero-text);
   padding: 110px 0 90px;
   position: relative;
   overflow: hidden;
@@ -45,46 +64,47 @@ h1, h2, h3, h4, h5, .navbar-brand {
 }
 
 .hero-section .lead {
-  color: #e8d9c4;
+  color: var(--cafe-hero-muted);
 }
 
 .btn-cafe {
-  background: linear-gradient(135deg, var(--cafe-gold), var(--cafe-gold-dark));
-  color: #2c2118;
+  background: linear-gradient(135deg, var(--cafe-tan), var(--cafe-tan-dark));
+  color: var(--cafe-green-dark);
   border: none;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(169, 128, 58, 0.35);
+  box-shadow: 0 4px 12px rgba(188, 138, 88, 0.35);
   transition: all 0.2s ease;
 }
 
 .btn-cafe:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(169, 128, 58, 0.45);
-  color: #fff;
+  box-shadow: 0 6px 16px rgba(188, 138, 88, 0.45);
+  color: var(--cafe-green-dark);
 }
 
 .card-product {
   border: none;
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(61, 43, 31, 0.1);
+  box-shadow: 0 4px 16px var(--cafe-shadow);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   overflow: hidden;
+  background-color: #fff;
 }
 
 .card-product:hover {
   transform: translateY(-6px);
-  box-shadow: 0 10px 24px rgba(61, 43, 31, 0.18);
+  box-shadow: 0 10px 24px var(--cafe-shadow-hover);
 }
 
 .card {
   border: none;
   border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(61, 43, 31, 0.08);
+  box-shadow: 0 3px 12px var(--cafe-shadow-soft);
 }
 
 .section-title {
   font-weight: 700;
-  color: var(--cafe-brown);
+  color: var(--cafe-green-dark);
   position: relative;
   padding-bottom: 10px;
 }
@@ -94,7 +114,7 @@ h1, h2, h3, h4, h5, .navbar-brand {
   display: block;
   width: 56px;
   height: 4px;
-  background: var(--cafe-gold);
+  background: var(--cafe-tan);
   border-radius: 4px;
   margin-top: 8px;
 }
@@ -104,13 +124,17 @@ h1, h2, h3, h4, h5, .navbar-brand {
   margin-right: auto;
 }
 
+.text-cafe {
+  color: var(--cafe-green);
+}
+
 .badge.bg-secondary {
-  background-color: var(--cafe-olive) !important;
+  background-color: var(--cafe-green-light) !important;
 }
 
 .form-control:focus, .form-select:focus {
-  border-color: var(--cafe-gold);
-  box-shadow: 0 0 0 0.2rem rgba(201, 161, 74, 0.25);
+  border-color: var(--cafe-tan);
+  box-shadow: 0 0 0 0.2rem var(--cafe-focus-ring);
 }
 
 .password-field-wrapper {
@@ -123,18 +147,19 @@ h1, h2, h3, h4, h5, .navbar-brand {
   top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
-  color: #8a7a68;
+  color: var(--cafe-text-soft);
   background: none;
   border: none;
   font-size: 0.95rem;
 }
 
 .password-toggle-btn:hover {
-  color: var(--cafe-gold-dark);
+  color: var(--cafe-tan-dark);
 }
 
 footer {
-  background-color: var(--cafe-brown-dark) !important;
+  background-color: var(--cafe-green-dark) !important;
+  color: var(--cafe-hero-muted);
 }
 
 .step-circle {
