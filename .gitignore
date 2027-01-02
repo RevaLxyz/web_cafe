@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Uploads (user generated)
+cafe-app/static/uploads/products/*
+!cafe-app/static/uploads/products/.gitkeep
+cafe-app/static/uploads/profiles/*
+!cafe-app/static/uploads/profiles/.gitkeep
+cafe-app/static/uploads/payment_proofs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
